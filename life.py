@@ -78,11 +78,11 @@ class World:
     def step(self, step):
         sun = self.sun(step)
         for at in sorted(self.food):
-            if abs(at[0] - sun) <= BAND and self.soil and self.food[at] < self.most[at] and self.random.randrange(4) == 0:
+            if abs(at[0] - sun) <= BAND and self.soil and self.food[at] < self.most[at] and self.random.randrange(3) == 0:
                 self.soil -= 1
                 self.food[at] += 1
         for it in list(self.creatures):
-            if step % 5 == 0:
+            if step % 6 == 0:
                 it["energy"] -= 1
                 self.soil += 1
             if it["energy"] == 0:
